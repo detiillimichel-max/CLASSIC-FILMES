@@ -1,6 +1,6 @@
 # Auditoria técnica da playlist M3U — Archive Watch
 
-- **Data da coleta:** 2026-12-01 15:08:45 UTC
+- **Data da coleta:** 2026-12-01 15:08:56 UTC
 - **Fonte solicitada:** https://archivewatch.org/feeds/archivewatch.m3u
 - **URL final:** https://archivewatch.org/feeds/archivewatch.m3u
 - **Content-Type recebido:** audio/x-mpegurl
