@@ -274,7 +274,7 @@ def main() -> int:
         records, parse_info = parse_playlist(data)
         if not parse_info["header_present"] and parse_info["extinf_count"] == 0:
             preview = data[:240].decode("utf-8-sig", errors="replace")
-            preview = re.sub(r"https?://[^\\s\\"']+", "[URL REDIGIDA]", preview)
+            preview = re.sub(r"""https?://[^\\s"']+""", "[URL REDIGIDA]", preview)
             raise RuntimeError(
                 "Resposta não contém #EXTM3U nem linhas #EXTINF. "
                 f"Content-Type: {content_type}. Prévia segura: {preview!r}"
@@ -292,7 +292,7 @@ def main() -> int:
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
         fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-        diagnostic = "\\n".join([
+        diagnostic = "\n".join([
             "# Auditoria técnica da playlist M3U — Archive Watch",
             "",
             "- **Status:** FALHA NA COLETA/VALIDAÇÃO",
