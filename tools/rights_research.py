@@ -133,6 +133,21 @@ def load_records(path: Path, limit: int):
                 yield json.loads(line)
 
 
+def load_cache():
+    if not CACHE_PATH.exists():
+        return
+    with CACHE_PATH.open(encoding="utf-8") as fp:
+        for line in fp:
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            _cache[(item["provider"], item["normalized_title"])] = {
+                "ok": item.get("ok", False),
+                "error": item.get("error"),
+                "results": item.get("results", []),
+            }
+
+
 def save_cache():
     CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     with CACHE_PATH.open("w", encoding="utf-8") as fp:
@@ -202,6 +217,7 @@ def main():
     args = ap.parse_args()
     if args.workers < 1 or args.workers > 16:
         raise ValueError("--workers deve ficar entre 1 e 16")
+    load_cache()
     records = list(load_records(Path(args.input), args.limit))
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
