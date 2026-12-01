@@ -14,9 +14,9 @@ on:
         default: "100"
         type: string
       workers:
-        description: "Trabalhadores simultâneos (1 a 16)"
+        description: "Registros simultâneos (1 a 8; padrão conservador 4)"
         required: true
-        default: "8"
+        default: "4"
         type: string
 
 permissions:
@@ -41,9 +41,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Executar pesquisa paralela
+      - name: Restaurar cache de pesquisas bem-sucedidas
+        uses: actions/cache@v4
+        with:
+          path: rights/cache/search-cache.jsonl
+          key: classic-filmes-rights-cache-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            classic-filmes-rights-cache-${{ runner.os }}-${{ github.ref_name }}-
+
+      - name: Executar pesquisa com limites conservadores e retentativas
         run: |
-          python tools/rights_research.py --limit "${{ inputs.limit || '100' }}" --workers "${{ inputs.workers || '8' }}"
+          python tools/rights_research.py --limit "${{ inputs.limit || '100' }}" --workers "${{ inputs.workers || '4' }}"
 
       - name: Publicar resultados como artefato
         uses: actions/upload-artifact@v4
