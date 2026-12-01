@@ -57,7 +57,6 @@ def request_json(url: str, host_key: str) -> dict:
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
         "Accept": "application/json",
-        "Accept-Encoding": "gzip",
     })
     with _lock:
         host_lock = _host_locks.setdefault(host_key, threading.Lock())
