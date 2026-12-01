@@ -1,0 +1,60 @@
+name: Importar catálogo de metadados Archive Watch
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-archivewatch-catalog.yml"
+      - "tools/import_m3u_catalog.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: classic-filmes-catalog-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Importar todos os metadados M3U
+        run: python tools/import_m3u_catalog.py
+
+      - name: Validar política de direitos antes de publicar
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("catalog/archivewatch/manifest.json").read_text())
+          records = [json.loads(line) for line in Path("catalog/archivewatch/catalog.jsonl").read_text().splitlines()]
+          assert manifest["records_imported"] == len(records)
+          assert all(r["rights_status"] == "RIGHTS_PENDING" for r in records)
+          assert all(r["playback_enabled"] is False and r["playback_url"] is None for r in records)
+          assert all("playback_url" in r for r in records)
+          print(f"Validação aprovada: {len(records)} registros, todos bloqueados para reprodução.")
+          PY
+
+      - name: Publicar catálogo na main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/archivewatch/catalog.jsonl catalog/archivewatch/manifest.json
+          if git diff --cached --quiet; then
+            echo "Catálogo sem alterações; nenhum commit necessário."
+            exit 0
+          fi
+          git commit -m "Import Archive Watch metadata catalog"
+          git push origin HEAD:main
