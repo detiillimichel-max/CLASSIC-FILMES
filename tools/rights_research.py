@@ -34,8 +34,8 @@ PROVIDER_POLICY = {
 
 
 def norm(value: str) -> str:
-    value = re.sub(r"\\[[^\\]]*\\]|\\([^)]*\\)", " ", value or "")
-    value = re.sub(r"\\b(19|20)\\d{2}\\b", " ", value)
+    value = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", value or "")
+    value = re.sub(r"\b(19|20)\d{2}\b", " ", value)
     return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
 
 
@@ -199,7 +199,7 @@ def save_cache():
                 fp.write(json.dumps({
                     "provider": provider, "normalized_title": title,
                     "ok": True, "results": value.get("results", []),
-                }, ensure_ascii=False, separators=(",", ":")) + "\\n")
+                }, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 def research_one(record: dict) -> dict:
@@ -276,7 +276,7 @@ def main():
             futures = [pool.submit(research_one, r) for r in records]
             for future in concurrent.futures.as_completed(futures):
                 result = future.result()
-                fp.write(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\\n")
+                fp.write(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n")
                 counts[result["status"]] += 1
     save_cache()
     manifest = {
@@ -303,7 +303,7 @@ def main():
                     provider_errors[provider] += 1
     manifest["provider_error_counts"] = dict(provider_errors)
     Path(args.summary).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.summary).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    Path(args.summary).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest, ensure_ascii=False))
     return 0
 
