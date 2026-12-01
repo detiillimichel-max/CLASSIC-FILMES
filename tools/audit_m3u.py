@@ -98,19 +98,29 @@ def parse_playlist(raw: bytes) -> tuple[list[dict], dict]:
 
 def classify(record: dict) -> str:
     attrs = record["attrs"]
-    group = attrs.get("group-title", "").casefold()
+    group = attrs.get("group-title", "").casefold().strip()
     title = record["title"].casefold()
     combined = f"{group} {title}"
-    if any(word in combined for word in ("live", "channel", "television", "tv channel", "canais")):
+
+    if any(word in group for word in ("live channels", "live channel", "tv channels", "tv channel", "canais ao vivo")):
         return "live_channel"
     if EPISODE_RE.search(record["title"]) or any(
         word in group for word in ("series", "serial", "episod", "season", "série", "serie")
     ):
         return "series"
-    if any(word in group for word in ("movie", "movies", "film", "films", "feature", "cinema", "filme", "filmes")):
+    if any(word in group for word in ("documentar", "documentary", "newsreel", "newsreels")):
+        return "documentary"
+    if any(word in group for word in ("cartoon", "animated film", "animation", "animação", "animacao")):
+        return "cartoon"
+    if any(
+        word in group
+        for word in ("movie", "movies", "film", "films", "feature", "cinema", "filme", "filmes",
+                     "short", "ephemeral", "silent")
+    ):
         return "movie"
+    if "channel" in group or "canais" in group:
+        return "live_channel"
     return "unclassified"
-
 
 def safe_host(url: str | None) -> str:
     if not url:
@@ -133,7 +143,7 @@ def analyze(records: list[dict]) -> dict:
 
     title_keys = [
         re.sub(r"\s+", " ", record["title"].casefold()).strip()
-        for record in records
+        for record in records if record["title"].strip()
     ]
     url_keys = [record["url"].strip() for record in records]
     title_duplicates = sum(n - 1 for n in Counter(title_keys).values() if n > 1 and title_keys)
