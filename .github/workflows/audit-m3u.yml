@@ -33,9 +33,12 @@ jobs:
           python-version: "3.12"
 
       - name: Executar auditoria somente de metadados
+        id: audit
+        continue-on-error: true
         run: python tools/audit_m3u.py --output reports/M3U-AUDIT.md
 
-      - name: Publicar relatório na branch main
+      - name: Publicar relatório ou diagnóstico na branch main
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,3 +49,9 @@ jobs:
           fi
           git commit -m "Add Archive Watch M3U audit report"
           git push origin HEAD:main
+
+      - name: Marcar execução como falha quando a fonte não for validada
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "A fonte não retornou uma M3U validável. Consulte reports/M3U-AUDIT.md."
+          exit 1
