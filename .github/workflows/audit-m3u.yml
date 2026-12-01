@@ -1,0 +1,48 @@
+name: Auditoria M3U do Archive Watch
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/audit-m3u.yml"
+      - "tools/audit_m3u.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-watch-m3u-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Ler e analisar a playlist M3U
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Executar auditoria somente de metadados
+        run: python tools/audit_m3u.py --output reports/M3U-AUDIT.md
+
+      - name: Publicar relatório na branch main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/M3U-AUDIT.md
+          if git diff --cached --quiet; then
+            echo "O relatório não apresentou alterações."
+            exit 0
+          fi
+          git commit -m "Add Archive Watch M3U audit report"
+          git push origin HEAD:main
