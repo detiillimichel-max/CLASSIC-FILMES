@@ -1,0 +1,70 @@
+name: Auditar disponibilidade de mídia
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/media_availability_audit.py"
+      - ".github/workflows/media-availability-audit.yml"
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: "Posição inicial no catálogo (0, 100, 200...)"
+        required: true
+        default: "0"
+        type: string
+      limit:
+        description: "Quantidade de registros neste lote"
+        required: true
+        default: "100"
+        type: string
+      workers:
+        description: "Registros em processamento (1 a 8)"
+        required: true
+        default: "4"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: classic-filmes-media-availability
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restaurar cache de metadados
+        uses: actions/cache@v4
+        with:
+          path: availability/cache/metadata-cache.jsonl
+          key: classic-filmes-media-cache-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            classic-filmes-media-cache-${{ runner.os }}-${{ github.ref_name }}-
+
+      - name: Auditar lote sem baixar vídeos
+        run: |
+          python tools/media_availability_audit.py --offset "${{ inputs.offset || '0' }}" --limit "${{ inputs.limit || '100' }}" --workers "${{ inputs.workers || '4' }}"
+
+      - name: Publicar relatório e cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-filmes-availability-${{ github.run_id }}
+          path: |
+            availability/evidence.jsonl
+            availability/manifest.json
+            availability/cache/metadata-cache.jsonl
+          if-no-files-found: error
+          retention-days: 30
