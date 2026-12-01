@@ -1,6 +1,11 @@
 name: Pesquisar evidências de direitos
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/rights_research.py"
+      - ".github/workflows/rights-research.yml"
   workflow_dispatch:
     inputs:
       limit:
