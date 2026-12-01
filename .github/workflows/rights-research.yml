@@ -43,7 +43,7 @@ jobs:
 
       - name: Executar pesquisa paralela
         run: |
-          python tools/rights_research.py --limit "${{ inputs.limit }}" --workers "${{ inputs.workers }}"
+          python tools/rights_research.py --limit "${{ inputs.limit || '100' }}" --workers "${{ inputs.workers || '8' }}"
 
       - name: Publicar resultados como artefato
         uses: actions/upload-artifact@v4
