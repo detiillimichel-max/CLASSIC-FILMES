@@ -1,6 +1,6 @@
 # Auditoria técnica da playlist M3U — Archive Watch
 
-- **Data da coleta:** 2026-12-01 15:08:56 UTC
+- **Data da coleta:** 2026-12-01 15:09:22 UTC
 - **Fonte solicitada:** https://archivewatch.org/feeds/archivewatch.m3u
 - **URL final:** https://archivewatch.org/feeds/archivewatch.m3u
 - **Content-Type recebido:** audio/x-mpegurl
@@ -24,10 +24,12 @@
 
 | Tipo inferido | Quantidade |
 |---|---:|
-| live_channel | 2386 |
-| movie | 32637 |
-| series | 9457 |
-| unclassified | 5660 |
+| cartoon | 2107 |
+| documentary | 3299 |
+| live_channel | 19 |
+| movie | 30782 |
+| series | 9634 |
+| unclassified | 4299 |
 
 ## Campos presentes
 
@@ -112,11 +114,11 @@
 | 13 | TV Comedy | live_channel | Live Channels | sim | sim | -1 | archivewatch-pulse.benwilkoff.workers.dev |
 | 14 | TV Drama | live_channel | Live Channels | sim | sim | -1 | archivewatch-pulse.benwilkoff.workers.dev |
 | 15 | TV Westerns | live_channel | Live Channels | sim | sim | -1 | archivewatch-pulse.benwilkoff.workers.dev |
-| 16 | Betty Boop: Minnie The Moocher (1932) | movie | Animated Films | sim | sim | 466 | archive.org |
-| 17 | Bed Time (1923) | movie | Animated Films | sim | sim | 540 | archive.org |
-| 18 | Rhythm 21 (1923) | movie | Animated Films | sim | sim | 180 | archive.org |
-| 19 | Rhythmus 23 (1923) | movie | Animated Films | sim | sim | 202 | archive.org |
-| 20 | The Frogs Who Wanted a King (1923) | movie | Animated Films | sim | sim | 540 | archive.org |
+| 16 | Betty Boop: Minnie The Moocher (1932) | cartoon | Animated Films | sim | sim | 466 | archive.org |
+| 17 | Bed Time (1923) | cartoon | Animated Films | sim | sim | 540 | archive.org |
+| 18 | Rhythm 21 (1923) | cartoon | Animated Films | sim | sim | 180 | archive.org |
+| 19 | Rhythmus 23 (1923) | cartoon | Animated Films | sim | sim | 202 | archive.org |
+| 20 | The Frogs Who Wanted a King (1923) | cartoon | Animated Films | sim | sim | 540 | archive.org |
 
 ## Limitações desta auditoria
 
