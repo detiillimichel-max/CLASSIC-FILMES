@@ -1,0 +1,52 @@
+name: Pesquisar evidências de direitos
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Quantidade de registros (100 para piloto; 0 para catálogo inteiro)"
+        required: true
+        default: "100"
+        type: string
+      workers:
+        description: "Trabalhadores simultâneos (1 a 16)"
+        required: true
+        default: "8"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: classic-filmes-rights-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Executar pesquisa paralela
+        run: |
+          python tools/rights_research.py --limit "${{ inputs.limit }}" --workers "${{ inputs.workers }}"
+
+      - name: Publicar resultados como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: classic-filmes-rights-research-${{ github.run_id }}
+          path: |
+            rights/evidence.jsonl
+            rights/research-manifest.json
+            rights/cache/search-cache.jsonl
+          if-no-files-found: error
+          retention-days: 30
