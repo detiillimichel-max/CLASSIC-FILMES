@@ -272,8 +272,13 @@ def main() -> int:
             raise RuntimeError("A fonte retornou HTML, não o conteúdo bruto de uma playlist M3U.")
 
         records, parse_info = parse_playlist(data)
-        if not parse_info["header_present"]:
-            raise RuntimeError("Cabeçalho #EXTM3U não encontrado; resposta não confirmada como M3U.")
+        if not parse_info["header_present"] and parse_info["extinf_count"] == 0:
+            preview = data[:240].decode("utf-8-sig", errors="replace")
+            preview = re.sub(r"https?://[^\\s\\"']+", "[URL REDIGIDA]", preview)
+            raise RuntimeError(
+                "Resposta não contém #EXTM3U nem linhas #EXTINF. "
+                f"Content-Type: {content_type}. Prévia segura: {preview!r}"
+            )
         stats = analyze(records)
         report = render_report(data, content_type, final_url, parse_info, stats)
         output = Path(args.output)
@@ -284,7 +289,27 @@ def main() -> int:
         print(f"Classificação: {stats['types']}")
         return 0
     except (OSError, urllib.error.URLError, RuntimeError, ValueError) as exc:
-        print(f"ERRO NA AUDITORIA: {exc}", file=sys.stderr)
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        diagnostic = "\\n".join([
+            "# Auditoria técnica da playlist M3U — Archive Watch",
+            "",
+            "- **Status:** FALHA NA COLETA/VALIDAÇÃO",
+            f"- **Data:** {fetched_at}",
+            f"- **Fonte:** {args.url}",
+            f"- **Motivo:** {exc}",
+            "",
+            "Nenhuma contagem foi declarada porque a resposta não foi validada como M3U.",
+            "Nenhum vídeo foi baixado ou reproduzido.",
+            "",
+            "## Próxima investigação",
+            "",
+            "Inspecionar a resposta HTTP e o formato real fornecido pelo servidor antes de ajustar o parser.",
+            "",
+        ])
+        output.write_text(diagnostic, encoding="utf-8")
+        print(f"DIAGNÓSTICO salvo em {output}: {exc}", file=sys.stderr)
         return 1
 
 
