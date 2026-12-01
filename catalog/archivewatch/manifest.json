@@ -1,0 +1,156 @@
+{
+  "catalog": "CLASSIC-FILMES / Archive Watch",
+  "schema_version": 1,
+  "source_feed": "https://archivewatch.org/feeds/archivewatch.m3u",
+  "collected_at": "2026-12-01T15:27:27+00:00",
+  "source_sha256": "d89c7e6f1d3ad380fa95d5e3754e696aaac4fc0dfd936a391a4fc35fa1da7a09",
+  "source_bytes": 19615982,
+  "source_lines": 100281,
+  "records_imported": 50140,
+  "records_exported": 50140,
+  "content_type_counts": {
+    "cartoon": 2107,
+    "documentary": 3299,
+    "live_channel": 19,
+    "movie": 30782,
+    "series": 9634,
+    "unclassified": 4299
+  },
+  "top_groups": [
+    {
+      "group": "Short Films",
+      "count": 11735
+    },
+    {
+      "group": "Ephemeral Films",
+      "count": 8005
+    },
+    {
+      "group": "Feature Films",
+      "count": 6642
+    },
+    {
+      "group": "Silent Films",
+      "count": 4449
+    },
+    {
+      "group": "(sem group-title)",
+      "count": 3036
+    },
+    {
+      "group": "Animated Films",
+      "count": 2106
+    },
+    {
+      "group": "Newsreels",
+      "count": 2029
+    },
+    {
+      "group": "Television",
+      "count": 1859
+    },
+    {
+      "group": "Documentaries",
+      "count": 1298
+    },
+    {
+      "group": "The Adventures of Ozzie and Harriet",
+      "count": 433
+    },
+    {
+      "group": "The George Burns and Gracie Allen Show",
+      "count": 272
+    },
+    {
+      "group": "Alfred Hitchcock Presents",
+      "count": 253
+    },
+    {
+      "group": "Leave It to Beaver (",
+      "count": 238
+    },
+    {
+      "group": "Strange Paradise",
+      "count": 194
+    },
+    {
+      "group": "The Dick Van Dyke Show",
+      "count": 147
+    },
+    {
+      "group": "In Search Of",
+      "count": 143
+    },
+    {
+      "group": "Mister Ed",
+      "count": 137
+    },
+    {
+      "group": "The Lucy Show",
+      "count": 135
+    },
+    {
+      "group": "Here's Lucy",
+      "count": 129
+    },
+    {
+      "group": "Naked City",
+      "count": 129
+    },
+    {
+      "group": "The Twilight Zone",
+      "count": 124
+    },
+    {
+      "group": "Brian Henderson",
+      "count": 116
+    },
+    {
+      "group": "One Step Beyond",
+      "count": 103
+    },
+    {
+      "group": "Four Star Playhouse",
+      "count": 100
+    },
+    {
+      "group": "100 Horror-Themed Golden-Age Cartoons",
+      "count": 98
+    },
+    {
+      "group": "Lock-Up",
+      "count": 92
+    },
+    {
+      "group": "Land of the Lost",
+      "count": 89
+    },
+    {
+      "group": "The Patty Duke Show",
+      "count": 89
+    },
+    {
+      "group": "Laurel and Hardy Cartoon French Episodes",
+      "count": 85
+    },
+    {
+      "group": "Our Gang",
+      "count": 82
+    }
+  ],
+  "rights_policy": {
+    "default_status": "RIGHTS_PENDING",
+    "playback_default": false,
+    "allowed_release_statuses": [
+      "PUBLIC_DOMAIN_VERIFIED",
+      "LICENSE_VERIFIED"
+    ],
+    "never_import_playback_urls": true
+  },
+  "deduplication": "Preserva cada entrada da fonte; catalog_id determinístico por metadado EXTINF e ocorrência idêntica.",
+  "privacy": "URLs de reprodução da M3U são descartadas e nunca gravadas no catálogo.",
+  "files": {
+    "records": "catalog/archivewatch/catalog.jsonl",
+    "format": "JSON Lines (UTF-8)"
+  }
+}
